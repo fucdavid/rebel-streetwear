@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品牌 - vivo智能手机官方网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vivo-blue: #415fff;
+            --vivo-dark: #1a1a1a;
+            --vivo-gray: #f5f5f5;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e8e8e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo svg {
+            width: 80px;
+            height: 30px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 22px 0;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover {
+            color: var(--vivo-blue);
+        }
+
+        .nav-item.active {
+            color: var(--vivo-blue);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--vivo-gray);
+            border-radius: 20px;
+            padding: 8px 16px;
+            width: 200px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-box svg {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .user-actions a {
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+
+        .user-actions a:hover {
+            color: var(--vivo-blue);
+        }
+
+        /* Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-menu-content {
+            padding: 30px 60px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px;
+        }
+
+        .menu-column h4 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .menu-column ul {
+            list-style: none;
+        }
+
+        .menu-column li {
+            margin-bottom: 12px;
+        }
+
+        .menu-column a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .menu-column a:hover {
+            color: var(--vivo-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: white;
+            color: var(--vivo-dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Feature Section */
+        .feature-section {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .feature-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .feature-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-label {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--vivo-blue), #6b73ff);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--vivo-blue), #6b73ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--vivo-blue);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: gap 0.3s;
+        }
+
+        .feature-link:hover {
+            gap: 15px;
+        }
+
+        /* News Section */
+        .news-section {
+            padding: 100px 60px;
+            background: var(--vivo-gray);
+        }
+
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .view-all {
+            color: var(--vivo-blue);
+            text-decoration: none;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s;
+        }
+
+        .view-all:hover {
+            gap: 15px;
+        }
+
+        .news-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 24px;
+        }
+
+        .news-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--vivo-gray);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .news-date {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--vivo-dark);
+            color: white;
+            padding: 80px 60px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                padding: 0 20px;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .feature-content {
+                flex-direction: column;
+            }
+
+            .feature-title {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* Animated gradient background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <svg viewBox="0 0 100 30" fill="none">
+                    <text x="0" y="22" font-size="22" font-weight="bold" fill="#415fff">vivo</text>
+                </svg>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    X系列
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="menu-column">
+                                <h4>X系列</h4>
+                                <ul>
+                                    <li><a href="#">X300 Pro</a></li>
+                                    <li><a href="#">X300</a></li>
+                                    <li><a href="#">X Fold5</a></li>
+                                    <li><a href="#">X200 Ultra</a></li>
+                                    <li><a href="#">X200s</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-column">
+                                <h4>&nbsp;</h4>
+                                <ul>
+                                    <li><a href="#">X200 Pro mini</a></li>
+                                    <li><a href="#">X200 Pro</a></li>
+                                    <li><a href="#">X200</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    S系列
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="menu-column">
+                                <h4>S系列</h4>
+                                <ul>
+                                    <li><a href="#">S50 Pro mini</a></li>
+                                    <li><a href="#">S50</a></li>
+                                    <li><a href="#">S30 Pro mini</a></li>
+                                    <li><a href="#">S30</a></li>
+                                    <li><a href="#">S20 Pro</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Y系列
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="menu-column">
+                                <h4>Y系列</h4>
+                                <ul>
+                                    <li><a href="#">Y500i</a></li>
+                                    <li><a href="#">Y500 Pro</a></li>
+                                    <li><a href="#">Y500</a></li>
+                                    <li><a href="#">Y50 5G</a></li>
+                                    <li><a href="#">Y50m 5G</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    iQOO手机
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="menu-column">
+                                <h4>iQOO手机</h4>
+                                <ul>
+                                    <li><a href="#">iQOO 15 Ultra</a></li>
+                                    <li><a href="#">iQOO Z11 Turbo</a></li>
+                                    <li><a href="#">iQOO Neo11</a></li>
+                                    <li><a href="#">iQOO 15</a></li>
+                                    <li><a href="#">iQOO Z10 Turbo+</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    智能硬件
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="menu-column">
+                                <h4>智能硬件</h4>
+                                <ul>
+                                    <li><a href="#">iQOO TWS 5</a></li>
+                                    <li><a href="#">iQOO WATCH GT 2</a></li>
+                                    <li><a href="#">iQOO Pad5e</a></li>
+                                    <li><a href="#">vivo WATCH GT 2</a></li>
+                                    <li><a href="#">vivo Pad5e</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item"><a href="#" style="text-decoration: none; color: inherit;">商城</a></div>
+                <div class="nav-item"><a href="#" style="text-decoration: none; color: inherit;">服务</a></div>
+            </nav>
+
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索 vivo 产品">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <div class="user-actions">
+                    <a href="#">登录</a>
+                    <span>|</span>
+                    <a href="#">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">乐享非凡</h1>
+            <p class="hero-subtitle">以科技和时尚为消费者时刻创造非凡</p>
+            <a href="#" class="hero-btn">了解我们</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section class="feature-section">
+        <div class="feature-content">
+            <div class="feature-image">
+                <svg viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="500" height="350" fill="url(#gradient1)"/>
+                    <circle cx="250" cy="175" r="100" fill="rgba(255,255,255,0.1)"/>
+                    <circle cx="250" cy="175" r="70" fill="rgba(255,255,255,0.15)"/>
+                    <path d="M200 140h100v70h-100z" fill="rgba(255,255,255,0.2)" rx="10"/>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#415fff"/>
+                            <stop offset="100%" style="stop-color:#6b73ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="feature-text">
+                <span class="feature-label">影像加</span>
+                <h2 class="feature-title">探索影像之美</h2>
+                <p class="feature-desc">vivo 致力于为用户带来极致的影像体验，通过技术创新，让每个人都能轻松捕捉生活中的美好瞬间。</p>
+                <a href="#" class="feature-link">
+                    了解更多
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">新闻中心</h2>
+                <p class="section-subtitle">vivo 的最新资讯都在这里</p>
+            </div>
+            <a href="#" class="view-all">
+                查看全部
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="news-grid">
+            <article class="news-card">
+                <div class="news-image">
+                    <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="200" fill="url(#newsGrad1)"/>
+                        <defs>
+                            <linearGradient id="newsGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea"/>
+                                <stop offset="100%" style="stop-color:#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="news-content">
+                    <span class="news-category">企业大事</span>
+                    <h3 class="news-title">vivo四度亮相博鳌亚洲论坛，布局机器人探索手机行业新未来</h3>
+                    <p class="news-date">2025年03月28日</p>
+                </div>
+            </article>
+            <article class="news-card">
+                <div class="news-image">
+                    <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="200" fill="url(#newsGrad2)"/>
+                        <defs>
+                            <linearGradient id="newsGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f093fb"/>
+                                <stop offset="100%" style="stop-color:#f5576c"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="news-content">
+                    <span class="news-category">企业大事</span>
+                    <h3 class="news-title">vivo总裁沈炜新年致辞：在热爱中前行</h3>
+                    <p class="news-date">2025年01月15日</p>
+                </div>
+            </article>
+            <article class="news-card">
+                <div class="news-image">
+                    <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="200" fill="url(#newsGrad3)"/>
+                        <defs>
+                            <linearGradient id="newsGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4facfe"/>
+                                <stop offset="100%" style="stop-color:#00f2fe"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="news-content">
+                    <span class="news-category">企业大事</span>
+                    <h3 class="news-title">vivo发布全新AI战略 蓝心大模型矩阵及原系统5重磅升级</h3>
+                    <p class="news-date">2024年10月10日</p>
+                </div>
+            </article>
+            <article class="news-card">
+                <div class="news-image">
+                    <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="200" fill="url(#newsGrad4)"/>
+                        <defs>
+                            <linearGradient id="newsGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#43e97b"/>
+                                <stop offset="100%" style="stop-color:#38f9d7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="news-content">
+                    <span class="news-category">产品发布</span>
+                    <h3 class="news-title">重新定义Ultra标准，vivo X100系列新品正式发布</h3>
+                    <p class="news-date">2024年05月13日</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>了解产品</h4>
+                <ul>
+                    <li><a href="#">X系列</a></li>
+                    <li><a href="#">S系列</a></li>
+                    <li><a href="#">Y系列</a></li>
+                    <li><a href="#">iQOO手机</a></li>
+                    <li><a href="#">智能硬件</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>在线购买</h4>
+                <ul>
+                    <li><a href="#">官方商城</a></li>
+                    <li><a href="#">选购手机</a></li>
+                    <li><a href="#">选购配件</a></li>
+                    <li><a href="#">订单查询</a></li>
+                    <li><a href="#">官网APP下载</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>服务支持</h4>
+                <ul>
+                    <li><a href="#">真伪查询</a></li>
+                    <li><a href="#">服务网点</a></li>
+                    <li><a href="#">查找手机</a></li>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">服务政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>商务合作</h4>
+                <ul>
+                    <li><a href="#">供应商协同平台</a></li>
+                    <li><a href="#">开放平台</a></li>
+                    <li><a href="#">vivo 企业业务</a></li>
+                    <li><a href="#">廉正合规</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>关于vivo</h4>
+                <ul>
+                    <li><a href="#">vivo 简介</a></li>
+                    <li><a href="#">工作机会</a></li>
+                    <li><a href="#">新闻资讯</a></li>
+                    <li><a href="#">隐私中心</a></li>
+                    <li><a href="#">可持续发展</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <span>©2014-2026 广东天宸网络科技有限公司 版权所有</span>
+                <span>|</span>
+                <a href="#">隐私政策</a>
+                <span>|</span>
+                <a href="#">用户协议</a>
+                <span>|</span>
+                <a href="#">粤ICP备14052990号-2</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.15 5.28c-.1.34-.52.62-.9.75-.43.14-1.27.26-2.25.26-.98 0-1.82-.12-2.25-.26-.38-.13-.8-.41-.9-.75-.05-.17.03-.36.2-.45.17-.09.48-.06.73.06.38.18 1.34.34 2.22.34s1.84-.16 2.22-.34c.25-.12.56-.15.73-.06.17.09.25.28.2.45zm-5.4 4.47v-1.5h4.5v1.5h-4.5zm5.4 2.5c-.1.34-.52.62-.9.75-.43.14-1.27.26-2.25.26-.98 0-1.82-.12-2.25-.26-.38-.13-.8-.41-.9-.75-.05-.17.03-.36.2-.45.17-.09.48-.06.73.06.38.18 1.34.34 2.22.34s1.84-.16 2.22-.34c.25-.12.56-.15.73-.06.17.09.25.28.2.45z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('.header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.news-card, .feature-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

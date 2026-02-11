@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RΞBΞL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Marquee */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: #000;
+            position: relative;
+            z-index: 10;
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            width: fit-content;
+            animation: scroll-left 30s linear infinite;
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .marquee-text {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 14px 0;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .marquee-text:not(:last-child)::after {
+            content: ' • ';
+            margin: 0 24px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Secondary Marquee */
+        .marquee-secondary {
+            background-color: #0a0a0a;
+            border-top: 1px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .marquee-secondary .marquee-wrapper {
+            animation: scroll-right 35s linear infinite;
+        }
+
+        .marquee-secondary .marquee-text {
+            padding: 12px 0;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 60px;
+            position: relative;
+        }
+
+        .brand-wrapper {
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-name {
+            font-size: clamp(80px, 20vw, 200px);
+            font-weight: 900;
+            letter-spacing: -6px;
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 0.85;
+            position: relative;
+            display: inline-block;
+        }
+
+        .brand-name::before,
+        .brand-name::after {
+            content: 'RΞBΞL';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .brand-name::before {
+            color: #ff0040;
+            animation: glitch-1 2.5s infinite linear alternate-reverse;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            opacity: 0;
+        }
+
+        .brand-name::after {
+            color: #00ffff;
+            animation: glitch-2 2.5s infinite linear alternate-reverse;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            opacity: 0;
+        }
+
+        .brand-name:hover::before,
+        .brand-name:hover::after {
+            opacity: 0.7;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-3px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -1px);
+            }
+            60% {
+                transform: translate(3px, 1px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(3px, -2px);
+            }
+            40% {
+                transform: translate(2px, 1px);
+            }
+            60% {
+                transform: translate(-3px, -1px);
+            }
+            80% {
+                transform: translate(-2px, 2px);
+            }
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 24px 20px;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            background-color: #000;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-text {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #444;
+        }
+
+        .footer-text:not(:last-child)::after {
+            content: ' • ';
+            margin: 0 12px;
+            color: #333;
+        }
+
+        /* Noise overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .marquee-text {
+                font-size: 9px;
+                letter-spacing: 1.5px;
+                padding: 10px 0;
+            }
+
+            .marquee-text:not(:last-child)::after {
+                margin: 0 16px;
+            }
+
+            .brand-name {
+                letter-spacing: -3px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+                letter-spacing: 4px;
+                margin-top: 15px;
+            }
+
+            .footer-text {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            .footer-text:not(:last-child)::after {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Top Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+            </div>
+            <div class="marquee-track">
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+                <span class="marquee-text">New Drop Every Friday</span>
+                <span class="marquee-text">Limited Stock</span>
+                <span class="marquee-text">No Restocks</span>
+                <span class="marquee-text">First Come First Served</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary Marquee -->
+    <div class="marquee-container marquee-secondary">
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+            </div>
+            <div class="marquee-track">
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+                <span class="marquee-text">Street Approved</span>
+                <span class="marquee-text">Youth Rebellion</span>
+                <span class="marquee-text">Anti-Corporate</span>
+                <span class="marquee-text">Raw Energy</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="brand-wrapper">
+            <h1 class="brand-name">RΞBΞL</h1>
+            <p class="brand-subtitle">Est. 2026</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <span class="footer-text">© 2026 RΞBΞL</span>
+            <span class="footer-text">Made With Chaos</span>
+            <span class="footer-text">No Compromise</span>
+        </div>
+    </div>
+</body>
+</html>

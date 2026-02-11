@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__web-search-prime__webSearchPrime",
+      "Bash(start G:testindex.html)",
+      "Bash(start \"\" \"G:\\\\test\\\\index.html\")"
+    ]
+  }
+}

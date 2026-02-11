@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RΞBΞL - Streetwear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --accent: #ff0000;
+            --gray: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Marquee Banner Top */
+        .marquee-banner {
+            background: var(--accent);
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 100;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marqueeLeft 20s linear infinite;
+        }
+
+        .marquee-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            white-space: nowrap;
+            padding: 0 40px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 8px;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .cart-count {
+            background: var(--accent);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px;
+            position: relative;
+            background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent);
+            padding: 8px 20px;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(80px, 15vw, 200px);
+            line-height: 0.85;
+            letter-spacing: -5px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-top: 30px;
+            opacity: 0.7;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .hero-cta {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            padding: 18px 50px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 16px 48px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Marquee Banner Middle */
+        .marquee-banner-alt {
+            background: var(--white);
+            color: var(--black);
+            padding: 15px 0;
+            overflow: hidden;
+            margin: 50px 0;
+        }
+
+        .marquee-banner-alt .marquee-track {
+            animation: marqueeRight 15s linear infinite;
+        }
+
+        @keyframes marqueeRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* Featured Drop Section */
+        .featured-drop {
+            padding: 100px 50px;
+            background: var(--gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-top: 10px;
+        }
+
+        .drop-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-image {
+            aspect-ratio: 1;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            padding: 6px 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .stock-status {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255, 0, 0, 0.9);
+            padding: 5px 12px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Manifesto Section */
+        .manifesto {
+            padding: 150px 50px;
+            text-align: center;
+            background: var(--black);
+            position: relative;
+        }
+
+        .manifesto::before {
+            content: 'RΞBΞL';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40vw;
+            opacity: 0.03;
+            letter-spacing: 20px;
+            pointer-events: none;
+        }
+
+        .manifesto-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 60px;
+            line-height: 1.1;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .manifesto-title span {
+            color: var(--accent);
+        }
+
+        .manifesto-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 2;
+            opacity: 0.7;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            padding: 100px 50px;
+            background: var(--accent);
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 50px;
+            text-align: center;
+            background: var(--gray);
+        }
+
+        .newsletter-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 60px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-desc {
+            font-size: 14px;
+            opacity: 0.6;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            border-bottom: 2px solid var(--white);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 20px 0;
+            font-size: 16px;
+            color: var(--white);
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 20px;
+            transition: color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 50px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            opacity: 0.4;
+        }
+
+        .footer-chaos {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--accent);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch1 2s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            color: var(--accent);
+        }
+
+        .glitch::after {
+            animation: glitch2 3s infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            color: #00ffff;
+        }
+
+        @keyframes glitch1 {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(3px); }
+            40% { transform: translateX(-3px); }
+            60% { transform: translateX(3px); }
+            80% { transform: translateX(-3px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .drop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .countdown-timer {
+                gap: 20px;
+            }
+
+            .countdown-number {
+                font-size: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 20px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 30px;
+            }
+
+            .drop-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .manifesto-title {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .countdown-timer {
+                flex-wrap: wrap;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* Noise Overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+    <!-- Noise Overlay -->
+    <div class="noise"></div>
+
+    <!-- Marquee Banner Top -->
+    <div class="marquee-banner">
+        <div class="marquee-track">
+            <span class="marquee-text">NEW DROP EVERY FRIDAY</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">LIMITED STOCK</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">NO RESTOCKS</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">FIRST COME FIRST SERVED</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">NEW DROP EVERY FRIDAY</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">LIMITED STOCK</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">NO RESTOCKS</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">FIRST COME FIRST SERVED</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">NEW DROP EVERY FRIDAY</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">LIMITED STOCK</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">NO RESTOCKS</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">FIRST COME FIRST SERVED</span>
+            <span class="marquee-text">•</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="logo">RΞB<span>Ξ</span>L</a>
+        <div class="nav-links">
+            <a href="#drops">Drops</a>
+            <a href="#collection">Collection</a>
+            <a href="#about">Manifesto</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" style="color: white; text-decoration: none;">SEARCH</a>
+            <a href="#" style="color: white; text-decoration: none;">ACCOUNT</a>
+            <div class="cart-count">0</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-tag">NEW COLLECTION 2026</span>
+        <h1 class="hero-title glitch" data-text="NO COMPROMISE">NO COMPROMISE</h1>
+        <p class="hero-subtitle">STREET APPROVED • YOUTH REBELLION</p>
+        <div class="hero-cta">
+            <a href="#" class="btn-primary">SHOP THE DROP</a>
+            <a href="#" class="btn-outline">LOOKBOOK</a>
+        </div>
+    </section>
+
+    <!-- Marquee Banner Middle -->
+    <div class="marquee-banner-alt">
+        <div class="marquee-track">
+            <span class="marquee-text">STREET APPROVED</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">YOUTH REBELLION</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">ANTI-CORPORATE</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">RAW ENERGY</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">STREET APPROVED</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">YOUTH REBELLION</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">ANTI-CORPORATE</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">RAW ENERGY</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">STREET APPROVED</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">YOUTH REBELLION</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">ANTI-CORPORATE</span>
+            <span class="marquee-text">•</span>
+            <span class="marquee-text">RAW ENERGY</span>
+            <span class="marquee-text">•</span>
+        </div>
+    </div>
+
+    <!-- Featured Drop Section -->
+    <section class="featured-drop" id="drops">
+        <div class="section-header">
+            <h2 class="section-title">FRIDAY DROP</h2>
+            <p class="section-subtitle">LIMITED EDITION • NO RESTOCKS</p>
+        </div>
+        <div class="drop-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" alt="Product">
+                    <span class="product-badge">NEW</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">REBEL HOODIE</h3>
+                    <p class="product-price">$129.00</p>
+                </div>
+                <span class="stock-status">LOW STOCK</span>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600&q=80" alt="Product">
+                    <span class="product-badge">HOT</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">CHAOS TEE</h3>
+                    <p class="product-price">$69.00</p>
+                </div>
+                <span class="stock-status">SELLING FAST</span>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600&q=80" alt="Product">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">ANarchy JACKET</h3>
+                    <p class="product-price">$249.00</p>
+                </div>
+                <span class="stock-status">5 LEFT</span>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80" alt="Product">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">URBAN CAP</h3>
+                    <p class="product-price">$49.00</p>
+                </div>
+                <span class="stock-status">LOW STOCK</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section class="manifesto" id="about">
+        <h2 class="manifesto-title">
+            WE DON'T FOLLOW<br>
+            <span>TRENDS</span>, WE CREATE<br>
+            THE CHAOS
+        </h2>
+        <p class="manifesto-text">
+            Born from the streets. Fueled by rebellion. RΞBΞL is for those who refuse to conform.
+            Every piece is limited. Every drop is final. NO RESTOCKS. NO COMPROMISE.
+            <br><br>
+            WE ARE THE ANTI-CORPORATE. WE ARE THE RAW ENERGY. WE ARE THE YOUTH REBELLION.
+            STREET APPROVED. NOTHING ELSE MATTERS.
+        </p>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section">
+        <h2 class="countdown-title">NEXT DROP IN</h2>
+        <div class="countdown-timer" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">DAYS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">HOURS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">MINS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">SECS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="contact">
+        <h2 class="newsletter-title">JOIN THE REBELLION</h2>
+        <p class="newsletter-desc">Get early access to drops. No spam. Only chaos.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="ENTER YOUR EMAIL" required>
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-logo">RΞBΞL</p>
+            <div class="footer-links">
+                <a href="#">Instagram</a>
+                <a href="#">TikTok</a>
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 RΞBΞL • ALL RIGHTS RESERVED</p>
+            <p class="footer-chaos">MADE WITH CHAOS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer - Set to next Friday
+        function getNextFriday() {
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const daysUntilFriday = (5 - dayOfWeek + 7) % 7 || 7;
+            const nextFriday = new Date(now);
+            nextFriday.setDate(now.getDate() + daysUntilFriday);
+            nextFriday.setHours(12, 0, 0, 0);
+            return nextFriday;
+        }
+
+        function updateCountdown() {
+            const target = getNextFriday();
+            const now = new Date();
+            const diff = target - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.hero-title');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Product card hover effect
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

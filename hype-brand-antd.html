@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREETCULTURE - 官方网站</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/dayjs/dayjs.min.js"></script>
+    <script src="https://unpkg.com/antd@5.21.6/dist/antd.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/antd@5.21.6/dist/reset.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Ant Design Overrides */
+        .ant-layout {
+            background: transparent !important;
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Floating Menu Button */
+        .floating-menu-btn {
+            position: fixed !important;
+            top: 30px !important;
+            right: 30px !important;
+            width: 80px !important;
+            height: 80px !important;
+            border-radius: 50% !important;
+            background: #ff3c00 !important;
+            border: none !important;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(255, 60, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .floating-menu-btn:hover {
+            transform: scale(1.1) rotate(180deg) !important;
+            box-shadow: 0 15px 60px rgba(255, 60, 0, 0.6) !important;
+        }
+
+        .menu-line {
+            width: 30px;
+            height: 3px;
+            background: #f5f5f5;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .floating-menu-btn.active .menu-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .floating-menu-btn.active .menu-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .floating-menu-btn.active .menu-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Full Screen Menu Drawer */
+        .menu-drawer .ant-drawer-content {
+            background: #0a0a0a !important;
+        }
+
+        .menu-drawer .ant-drawer-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 !important;
+        }
+
+        .menu-nav .ant-menu-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px !important;
+            height: auto !important;
+            padding: 15px 50px !important;
+            margin: 10px 0 !important;
+            color: #f5f5f5 !important;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            transition: all 0.3s;
+        }
+
+        .menu-nav .ant-menu-item:hover {
+            color: #ff3c00 !important;
+            transform: translateX(20px);
+        }
+
+        .menu-nav .ant-menu-item-selected {
+            background: transparent !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .collage-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .collage-item {
+            position: absolute;
+            filter: saturate(1.2) contrast(1.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .collage-item-1 { top: 10%; left: 5%; animation-delay: 0s; transform: rotate(-8deg); }
+        .collage-item-2 { top: 20%; right: 8%; animation-delay: 0.5s; transform: rotate(12deg); }
+        .collage-item-3 { bottom: 15%; left: 10%; animation-delay: 1s; transform: rotate(5deg); }
+        .collage-item-4 { bottom: 10%; right: 5%; animation-delay: 1.5s; transform: rotate(-10deg); }
+        .collage-item-5 { top: 40%; left: 2%; animation-delay: 2s; transform: rotate(15deg); }
+        .collage-item-6 { top: 50%; right: 3%; animation-delay: 2.5s; transform: rotate(-5deg); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .giant-logo {
+            position: relative;
+            z-index: 10;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 25vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 8px #f5f5f5;
+            letter-spacing: -20px;
+            animation: logoPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 100px rgba(255, 255, 255, 0.3);
+            line-height: 0.9;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; -webkit-text-stroke-width: 12px; }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.7) 100%);
+            z-index: 5;
+        }
+
+        /* Marquee Section */
+        .marquee-section {
+            overflow: hidden;
+            padding: 30px 0;
+            background: #ff3c00;
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 60px;
+            white-space: nowrap;
+            padding: 0 50px;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* The Drop Section */
+        .drop-section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            position: relative;
+            background: #0a0a0a;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 150px !important;
+            text-transform: uppercase;
+            letter-spacing: 20px;
+            text-align: center;
+            margin-bottom: 80px !important;
+            color: #f5f5f5 !important;
+            line-height: 1 !important;
+        }
+
+        .section-title-accent {
+            color: #ff3c00 !important;
+        }
+
+        .drop-container {
+            position: relative;
+            width: 100%;
+            height: 800px;
+        }
+
+        /* Glitch Product Card */
+        .product-card {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.1s;
+            overflow: hidden;
+            border-radius: 0 !important;
+            background: transparent !important;
+        }
+
+        .product-card .ant-card-cover {
+            border-radius: 0 !important;
+            overflow: hidden;
+        }
+
+        .product-card .ant-card-cover img {
+            filter: grayscale(20%);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .ant-card-cover img {
+            filter: grayscale(0%);
+        }
+
+        .product-card:hover {
+            z-index: 100;
+        }
+
+        /* Glitch Animation */
+        .product-card::before,
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            animation: glitch1 0.3s infinite;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 60, 0, 0.5) 2px,
+                rgba(255, 60, 0, 0.5) 4px
+            );
+        }
+
+        .product-card:hover::after {
+            animation: glitch2 0.4s infinite;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.3) 2px,
+                rgba(0, 255, 255, 0.3) 4px
+            );
+        }
+
+        .product-card:hover {
+            animation: glitchShake 0.3s infinite;
+        }
+
+        @keyframes glitch1 {
+            0% { opacity: 0; clip-path: inset(40% 0 61% 0); transform: translate(-5px, 0); }
+            20% { opacity: 1; clip-path: inset(92% 0 1% 0); transform: translate(5px, 0); }
+            40% { opacity: 0; clip-path: inset(43% 0 1% 0); transform: translate(-5px, 0); }
+            60% { opacity: 1; clip-path: inset(25% 0 58% 0); transform: translate(5px, 0); }
+            80% { opacity: 0; clip-path: inset(54% 0 7% 0); transform: translate(-5px, 0); }
+            100% { opacity: 1; clip-path: inset(58% 0 43% 0); transform: translate(5px, 0); }
+        }
+
+        @keyframes glitch2 {
+            0% { opacity: 0; clip-path: inset(10% 0 85% 0); transform: translate(0, -5px); }
+            20% { opacity: 1; clip-path: inset(80% 0 5% 0); transform: translate(0, 5px); }
+            40% { opacity: 0; clip-path: inset(30% 0 50% 0); transform: translate(0, -5px); }
+            60% { opacity: 1; clip-path: inset(10% 0 70% 0); transform: translate(0, 5px); }
+            80% { opacity: 0; clip-path: inset(60% 0 20% 0); transform: translate(0, -5px); }
+            100% { opacity: 1; clip-path: inset(40% 0 40% 0); transform: translate(0, 5px); }
+        }
+
+        @keyframes glitchShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-3px, 3px) rotate(-1deg); }
+            50% { transform: translate(3px, -3px) rotate(1deg); }
+            75% { transform: translate(-3px, -3px) rotate(-1deg); }
+            100% { transform: translate(3px, 3px) rotate(1deg); }
+        }
+
+        /* Product Info Tag */
+        .product-info-tag {
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff3c00;
+            color: #f5f5f5;
+            padding: 12px 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .product-card:hover .product-info-tag {
+            opacity: 1;
+            bottom: 20px;
+        }
+
+        /* Lookbook Section */
+        .lookbook-section {
+            padding: 100px 0;
+            background: #f5f5f5;
+            color: #0a0a0a;
+        }
+
+        .lookbook-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .lookbook-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 100px !important;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            color: #0a0a0a !important;
+        }
+
+        .lookbook-subtitle {
+            font-size: 20px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #ff3c00;
+        }
+
+        .lookbook-scroller {
+            display: flex;
+            gap: 40px;
+            padding: 40px 60px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            cursor: grab;
+        }
+
+        .lookbook-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .lookbook-scroller:active {
+            cursor: grabbing;
+        }
+
+        /* Lookbook Card - Zine Style */
+        .lookbook-card {
+            flex: 0 0 400px;
+            height: 600px;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: rotate(var(--rotation, 0deg));
+        }
+
+        .lookbook-card:nth-child(odd) {
+            --rotation: -3deg;
+        }
+
+        .lookbook-card:nth-child(even) {
+            --rotation: 2deg;
+        }
+
+        .lookbook-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .lookbook-card .ant-card-cover {
+            height: 100%;
+        }
+
+        .lookbook-card .ant-card-cover img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: #f5f5f5;
+        }
+
+        .lookbook-look-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            color: #f5f5f5 !important;
+        }
+
+        .lookbook-look-desc {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Giant Footer */
+        .giant-footer {
+            min-height: 60vh;
+            background: #f5f5f5;
+            color: #0a0a0a;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-left {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .footer-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            color: #0a0a0a;
+        }
+
+        .footer-title-accent {
+            color: #ff3c00;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 20px;
+            border-bottom: 3px solid #0a0a0a;
+            padding-bottom: 20px;
+        }
+
+        .newsletter-input .ant-input {
+            border: none !important;
+            background: transparent !important;
+            font-size: 24px;
+            text-transform: uppercase;
+            box-shadow: none !important;
+        }
+
+        .newsletter-input .ant-input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-input .ant-input:focus {
+            box-shadow: none !important;
+        }
+
+        .newsletter-btn {
+            background: #0a0a0a !important;
+            border: none !important;
+            color: #f5f5f5 !important;
+            padding: 15px 40px !important;
+            font-family: 'Bebas Neue', sans-serif !important;
+            font-size: 24px !important;
+            letter-spacing: 3px !important;
+            height: auto !important;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #ff3c00 !important;
+            transform: scale(1.05);
+        }
+
+        .footer-right {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .social-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .social-link {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 60px;
+            color: #f5f5f5 !important;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 50px;
+            background: #ff3c00;
+            transition: width 0.3s;
+        }
+
+        .social-link:hover {
+            color: #ff3c00 !important;
+            padding-left: 50px;
+        }
+
+        .social-link:hover::before {
+            width: 15px;
+        }
+
+        .footer-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 80px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        /* Custom Ant Design Carousel for Lookbook */
+        .ant-carousel .slick-dots {
+            bottom: 30px !important;
+        }
+
+        .ant-carousel .slick-dots li button {
+            background: #0a0a0a !important;
+            width: 30px !important;
+            height: 5px !important;
+            border-radius: 0 !important;
+        }
+
+        .ant-carousel .slick-dots li.slick-active button {
+            background: #ff3c00 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .section-title {
+                font-size: 80px !important;
+            }
+
+            .giant-footer {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-right {
+                clip-path: none;
+                padding: 60px 80px;
+            }
+
+            .menu-nav .ant-menu-item {
+                font-size: 50px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .giant-logo {
+                font-size: 20vw;
+                -webkit-text-stroke-width: 4px;
+            }
+
+            .lookbook-card {
+                flex: 0 0 300px;
+                height: 450px;
+            }
+
+            .footer-title {
+                font-size: 50px;
+            }
+
+            .social-link {
+                font-size: 40px;
+            }
+
+            .floating-menu-btn {
+                width: 60px !important;
+                height: 60px !important;
+                top: 20px !important;
+                right: 20px !important;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .scroll-dot {
+            width: 2px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .scroll-dot.active {
+            background: #ff3c00;
+            height: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { Layout, Button, Drawer, Menu, Card, Typography, Input, Carousel, Space, message } = antd;
+        const { Title, Text } = Typography;
+
+        // Floating Menu Button Component
+        const FloatingMenu = ({ open, setOpen }) => {
+            return (
+                <>
+                    <Button
+                        className={`floating-menu-btn ${open ? 'active' : ''}`}
+                        onClick={() => setOpen(!open)}
+                    >
+                        <span className="menu-line"></span>
+                        <span className="menu-line"></span>
+                        <span className="menu-line"></span>
+                    </Button>
+                    <Drawer
+                        className="menu-drawer"
+                        placement="right"
+                        open={open}
+                        onClose={() => setOpen(false)}
+                        width="100%"
+                        closable={false}
+                    >
+                        <Menu
+                            className="menu-nav"
+                            mode="vertical"
+                            selectedKeys={[]}
+                            items={[
+                                { key: '1', label: 'The Drop', onClick: () => { setOpen(false); document.getElementById('drop').scrollIntoView({ behavior: 'smooth' }); } },
+                                { key: '2', label: 'Lookbook', onClick: () => { setOpen(false); document.getElementById('lookbook').scrollIntoView({ behavior: 'smooth' }); } },
+                                { key: '3', label: 'About', onClick: () => { setOpen(false); document.getElementById('about').scrollIntoView({ behavior: 'smooth' }); } },
+                                { key: '4', label: 'Contact', onClick: () => { setOpen(false); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); } },
+                            ]}
+                        />
+                    </Drawer>
+                </>
+            );
+        };
+
+        // Hero Section Component
+        const HeroSection = () => {
+            const colors = [
+                'linear-gradient(45deg, #ff3c00, #ff6b35)',
+                'linear-gradient(135deg, #1a1a2e, #16213e)',
+                'linear-gradient(225deg, #0f3460, #533483)',
+                'linear-gradient(315deg, #e94560, #ff6b6b)',
+                'linear-gradient(180deg, #00d9ff, #00ff88)',
+                'linear-gradient(90deg, #f093fb, #f5576c)'
+            ];
+
+            return (
+                <section className="hero-section">
+                    <div className="collage-bg">
+                        {colors.map((color, i) => (
+                            <div
+                                key={i}
+                                className={`collage-item collage-item-${i + 1}`}
+                                style={{
+                                    width: i === 4 || i === 5 ? (i === 4 ? '200px' : '250px') : '300px',
+                                    height: i === 4 || i === 5 ? (i === 4 ? '280px' : '350px') : '400px',
+                                    background: color
+                                }}
+                            />
+                        ))}
+                    </div>
+                    <div className="hero-overlay"></div>
+                    <Title className="giant-logo">Street<br />Culture</Title>
+                </section>
+            );
+        };
+
+        // Marquee Component
+        const MarqueeSection = () => {
+            return (
+                <div className="marquee-section">
+                    <div className="marquee-content">
+                        {['NEW DROP AVAILABLE NOW', 'LIMITED EDITION', 'STREET CULTURE ORIGINAL', 'NEW DROP AVAILABLE NOW', 'LIMITED EDITION', 'STREET CULTURE ORIGINAL', 'NEW DROP AVAILABLE NOW', 'LIMITED EDITION'].map((text, i) => (
+                            <span key={i} className="marquee-item">{text}</span>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        // Product Data
+        const products = [
+            { id: 1, name: 'HOODIE LTD', color: '#1a1a2e', top: '5%', left: '8%', width: 200, height: 280, rotation: -8 },
+            { id: 2, name: 'TEE GRAFIX', color: '#16213e', top: '15%', right: '12%', width: 180, height: 250, rotation: 12 },
+            { id: 3, name: 'JACKET X', color: '#0f3460', top: '40%', left: '3%', width: 220, height: 300, rotation: 5 },
+            { id: 4, name: 'PANTS CARGO', color: '#533483', top: '50%', right: '5%', width: 190, height: 270, rotation: -10 },
+            { id: 5, name: 'CAP SNAP', color: '#e94560', bottom: '10%', left: '15%', width: 170, height: 240, rotation: -5 },
+            { id: 6, name: 'BAG CROSS', color: '#ff3c00', bottom: '15%', right: '18%', width: 200, height: 280, rotation: 8 },
+            { id: 7, name: 'SOCKS 3PK', color: '#00d9ff', top: '30%', left: '30%', width: 160, height: 220, rotation: 15 },
+            { id: 8, name: 'ACC CHAIN', color: '#f093fb', bottom: '30%', right: '25%', width: 185, height: 260, rotation: -12 },
+        ];
+
+        // The Drop Section Component
+        const DropSection = () => {
+            return (
+                <section className="drop-section" id="drop">
+                    <Title className="section-title">
+                        The <span className="section-title-accent">Drop</span>
+                    </Title>
+                    <div className="drop-container">
+                        {products.map((product) => (
+                            <Card
+                                key={product.id}
+                                className="product-card"
+                                bordered={false}
+                                cover={
+                                    <div style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        background: product.color,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}>
+                                        <svg viewBox={`0 0 ${product.width} ${product.height}`} width={product.width} height={product.height}>
+                                            <rect width={product.width} height={product.height} fill={product.color} opacity="0.8"/>
+                                            <text x={product.width/2} y={product.height/2} textAnchor="middle" fill="white" fontSize="14" fontFamily="Bebas Neue">{product.name}</text>
+                                        </svg>
+                                    </div>
+                                }
+                                style={{
+                                    top: product.top,
+                                    left: product.left,
+                                    right: product.right,
+                                    bottom: product.bottom,
+                                    width: product.width,
+                                    height: product.height,
+                                    transform: `rotate(${product.rotation}deg)`
+                                }}
+                            >
+                                <div className="product-info-tag">{product.name}</div>
+                            </Card>
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+
+        // Lookbook Data
+        const looks = [
+            { id: 1, title: 'LOOK 01', desc: 'URBAN EXPLORER', color: '#0a0a0a', shape: 'rect' },
+            { id: 2, title: 'LOOK 02', desc: 'NIGHT RIDER', color: '#1a1a2e', shape: 'circle' },
+            { id: 3, title: 'LOOK 03', desc: 'STREET LEGEND', color: '#16213e', shape: 'triangle' },
+            { id: 4, title: 'LOOK 04', desc: 'REBEL SPIRIT', color: '#0f3460', shape: 'rotated-rect' },
+            { id: 5, title: 'LOOK 05', desc: 'UNDERGROUND', color: '#533483', shape: 'ellipse' },
+            { id: 6, title: 'LOOK 06', desc: 'FINAL CHAPTER', color: '#e94560', shape: 'solid' },
+        ];
+
+        // Lookbook Section Component
+        const LookbookSection = () => {
+            const scrollerRef = useRef(null);
+            const [isDown, setIsDown] = useState(false);
+            const [startX, setStartX] = useState(0);
+            const [scrollLeft, setScrollLeft] = useState(0);
+
+            const handleMouseDown = (e) => {
+                setIsDown(true);
+                setStartX(e.pageX - scrollerRef.current.offsetLeft);
+                setScrollLeft(scrollerRef.current.scrollLeft);
+            };
+
+            const handleMouseLeave = () => setIsDown(false);
+            const handleMouseUp = () => setIsDown(false);
+
+            const handleMouseMove = (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - scrollerRef.current.offsetLeft;
+                const walk = (x - startX) * 2;
+                scrollerRef.current.scrollLeft = scrollLeft - walk;
+            };
+
+            const getShapeSVG = (shape, width, height, color) => {
+                const strokeColor = '#ff3c00';
+                switch(shape) {
+                    case 'circle':
+                        return <circle cx={width/2} cy={height/2} r="100" fill="none" stroke={strokeColor} strokeWidth="2"/>;
+                    case 'triangle':
+                        return <polygon points={`${width/2},100 ${width-50},${height-100} 50,${height-100}`} fill="none" stroke={strokeColor} strokeWidth="2"/>;
+                    case 'rotated-rect':
+                        return <rect x="75" y="150" width="250" height="300" fill="none" stroke={strokeColor} strokeWidth="2" transform={`rotate(45 ${width/2} ${height/2})`}/>;
+                    case 'ellipse':
+                        return <ellipse cx={width/2} cy={height/2} rx="150" ry="200" fill="none" stroke={strokeColor} strokeWidth="2"/>;
+                    case 'solid':
+                        return null;
+                    default:
+                        return <rect x="50" y="100" width="300" height="400" fill="none" stroke={strokeColor} strokeWidth="2"/>;
+                }
+            };
+
+            return (
+                <section className="lookbook-section" id="lookbook">
+                    <div className="lookbook-header">
+                        <Title className="lookbook-title">Lookbook</Title>
+                        <Text className="lookbook-subtitle">SS25 Collection / Zine Edition</Text>
+                    </div>
+                    <div
+                        className="lookbook-scroller"
+                        ref={scrollerRef}
+                        onMouseDown={handleMouseDown}
+                        onMouseLeave={handleMouseLeave}
+                        onMouseUp={handleMouseUp}
+                        onMouseMove={handleMouseMove}
+                    >
+                        {looks.map((look) => (
+                            <Card
+                                key={look.id}
+                                className="lookbook-card"
+                                bordered={false}
+                                cover={
+                                    <svg viewBox="0 0 400 600" width="100%" height="100%">
+                                        <rect width="400" height="600" fill={look.color}/>
+                                        <text x="200" y="300" textAnchor="middle" fill={look.color === '#e94560' ? '#0a0a0a' : '#fff'} fontSize="24" fontFamily="Bebas Neue">{look.title}</text>
+                                        {getShapeSVG(look.shape, 400, 600, look.color)}
+                                    </svg>
+                                }
+                            >
+                                <div className="lookbook-overlay">
+                                    <Title className="lookbook-look-title">{look.title}</Title>
+                                    <Text className="lookbook-look-desc">{look.desc}</Text>
+                                </div>
+                            </Card>
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+
+        // Giant Footer Component
+        const GiantFooter = () => {
+            const [email, setEmail] = useState('');
+            const [loading, setLoading] = useState(false);
+
+            const handleSubmit = () => {
+                if (!email) {
+                    message.warning('Please enter your email');
+                    return;
+                }
+                setLoading(true);
+                setTimeout(() => {
+                    message.success('Thanks for subscribing!');
+                    setEmail('');
+                    setLoading(false);
+                }, 1500);
+            };
+
+            const socialLinks = [
+                { key: '1', label: 'Instagram', href: '#' },
+                { key: '2', label: 'TikTok', href: '#' },
+                { key: '3', label: 'YouTube', href: '#' },
+                { key: '4', label: 'Discord', href: '#' },
+            ];
+
+            return (
+                <footer className="giant-footer" id="contact">
+                    <div className="footer-left">
+                        <Title className="footer-title">
+                            Join The<br /><span className="footer-title-accent">Movement</span>
+                        </Title>
+                        <div className="newsletter-form">
+                            <Input
+                                className="newsletter-input"
+                                placeholder="YOUR EMAIL"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                onPressEnter={handleSubmit}
+                                size="large"
+                            />
+                            <Button
+                                className="newsletter-btn"
+                                onClick={handleSubmit}
+                                loading={loading}
+                            >
+                                SUBSCRIBE
+                            </Button>
+                        </div>
+                    </div>
+                    <div className="footer-right">
+                        <Menu
+                            className="social-nav"
+                            mode="vertical"
+                            selectedKeys={[]}
+                            items={socialLinks.map(link => ({
+                                key: link.key,
+                                label: <a className="social-link" href={link.href}>{link.label}</a>
+                            }))}
+                        />
+                    </div>
+                    <div className="footer-bottom">
+                        ©2025 STREET CULTURE. ALL RIGHTS RESERVED.
+                    </div>
+                </footer>
+            );
+        };
+
+        // Scroll Indicator Component
+        const ScrollIndicator = () => {
+            const [activeIndex, setActiveIndex] = useState(0);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+                    setActiveIndex(Math.min(3, Math.floor(scrollPercent * 4)));
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return (
+                <div className="scroll-indicator">
+                    {[0, 1, 2, 3].map(i => (
+                        <div key={i} className={`scroll-dot ${activeIndex === i ? 'active' : ''}`} />
+                    ))}
+                </div>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            const [menuOpen, setMenuOpen] = useState(false);
+
+            return (
+                <Layout style={{ background: 'transparent' }}>
+                    <div className="noise-overlay"></div>
+                    <FloatingMenu open={menuOpen} setOpen={setMenuOpen} />
+                    <ScrollIndicator />
+
+                    <Layout.Content>
+                        <HeroSection />
+                        <MarqueeSection />
+                        <DropSection />
+                        <LookbookSection />
+                    </Layout.Content>
+
+                    <GiantFooter />
+                </Layout>
+            );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
